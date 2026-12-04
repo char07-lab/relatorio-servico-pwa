@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Relatório de Serviço</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <div class="header-conteudo">
+      <h1>Relatório de Serviço</h1>
+      <span class="assinatura-marca">by Amplysite.com.br</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Formulário de registro diário / atividade -->
+    <section class="card">
+      <h2>Novo Registro</h2>
+      <form id="form-registro">
+        <div class="campo">
+          <label for="data-registro">Data:</label>
+          <input type="date" id="data-registro" required>
+        </div>
+
+        <div class="campo">
+          <label for="horas">Horas (ex: 1.5 ou 2):</label>
+          <input type="number" id="horas" step="0.25" min="0" placeholder="0.0">
+        </div>
+
+        <fieldset class="campo">
+          <legend>Relatou?</legend>
+          <label class="opcao-radio">
+            <input type="radio" name="relatou" value="Sim" checked>
+            <span>Sim</span>
+          </label>
+          <label class="opcao-radio">
+            <input type="radio" name="relatou" value="Não">
+            <span>Não</span>
+          </label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="estudos">Estudos:</label>
+          <input type="number" id="estudos" min="0" step="1" value="0">
+        </div>
+
+        <fieldset class="grupo-revisita">
+          <legend>Revisita</legend>
+
+          <div class="campo">
+            <label for="revisita-dia">Dia:</label>
+            <input type="text" id="revisita-dia" placeholder="Ex: Sábado ou 12/12">
+          </div>
+
+          <div class="campo">
+            <label for="revisita-horario">Horário:</label>
+            <input type="time" id="revisita-horario">
+          </div>
+
+          <div class="campo">
+            <label for="revisita-assunto">Assunto:</label>
+            <input type="text" id="revisita-assunto" placeholder="Tema ou texto conversado">
+          </div>
+
+          <div class="campo">
+            <label for="revisita-obs">Obs:</label>
+            <textarea id="revisita-obs" rows="2" placeholder="Observações importantes"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="btn-salvar">Salvar Registro</button>
+      </form>
+    </section>
+
+    <!-- Relatório Mensal -->
+    <section class="card" id="secao-relatorio">
+      <h2>Relatório Mensal</h2>
+
+      <div class="campo">
+        <label for="mes-relatorio">Mês-Ano de referência:</label>
+        <input type="month" id="mes-relatorio">
+        <button type="button" id="btn-gerar-relatorio">Gerar Relatório</button>
+      </div>
+
+      <div id="resultado-relatorio" class="relatorio-box">
+        <p>Selecione um Mês-Ano e clique em <strong>Gerar Relatório</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Lista de registros salvos -->
+    <section class="card">
+      <h2>Registros Salvos</h2>
+      <ul id="lista-registros"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((erro) => {
+          console.error("Falha ao registrar Service Worker:", erro);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerar Ícones R.S</title>
+</head>
+<body>
+  <button id="btn-gerar" type="button">Baixar icon-192.png e icon-512.png</button>
+
+  <script>
+    function criarIcone(tamanho, nome) {
+      const canvas = document.createElement("canvas");
+      canvas.width = tamanho;
+      canvas.height = tamanho;
+      const ctx = canvas.getContext("2d");
+
+      // Fundo verde claro com borda verde
+      ctx.fillStyle = "#c8e6c9";
+      ctx.fillRect(0, 0, tamanho, tamanho);
+
+      const borda = Math.max(4, Math.round(tamanho * 0.04));
+      ctx.strokeStyle = "#2e7d32";
+      ctx.lineWidth = borda;
+      ctx.strokeRect(borda / 2, borda / 2, tamanho - borda, tamanho - borda);
+
+      // Texto R.S
+      ctx.fillStyle = "#1b5e20";
+      ctx.font = `bold ${Math.round(tamanho * 0.34)}px Arial, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("R.S", tamanho / 2, tamanho / 2 + tamanho * 0.02);
+
+      const link = document.createElement("a");
+      link.download = nome;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    document.getElementById("btn-gerar").addEventListener("click", () => {
+      criarIcone(192, "icon-192.png");
+      setTimeout(() => criarIcone(512, "icon-512.png"), 300);
+    });
+  </script>
+</body>
+</html>
