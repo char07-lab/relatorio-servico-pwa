@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1976d2">
+  <title>Relatório de Serviço — by AmplyWare</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Relatório de Serviço</h1>
+      <span class="brand-tag">by AmplyWare</span>
+    </header>
+
+    <main class="app-main">
+      <section class="card">
+        <label for="dataRelatorio" class="campo-label">Data</label>
+        <input type="date" id="dataRelatorio" class="campo-input">
+
+        <div class="dias-bloco">
+          <div class="dias-cabecalho">
+            <span class="campo-label">Dias (1 a 31) e Horas</span>
+            <button type="button" id="btnAddDia" class="btn btn-add-estudante">+ Dia</button>
+          </div>
+          <div id="listaDiasHoras" class="lista-dias-horas"></div>
+        </div>
+
+        <div class="status-grupo">
+          <span class="campo-label">Modalidade (escolha apenas uma)</span>
+          <div class="opcoes-status">
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusRelatou" value="Relatou">
+              <span>Relatou</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusPioneiroAuxiliar" value="Pioneiro Auxiliar">
+              <span>Pioneiro Auxiliar</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusRegular" value="Regular">
+              <span>Regular</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="linha-numeros">
+          <div class="campo-decimal">
+            <label for="horasServico" class="campo-label">Horas</label>
+            <input type="number" id="horasServico" class="campo-input input-decimal" min="0" max="999.99" step="0.01">
+          </div>
+          <div class="campo-decimal">
+            <label for="estudosServico" class="campo-label">Estudos</label>
+            <input type="number" id="estudosServico" class="campo-input input-decimal" min="0" max="99.99" step="0.01">
+          </div>
+        </div>
+
+        <label for="observacoes" class="campo-label">Observações</label>
+        <textarea id="observacoes" class="campo-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="card estudante-box">
+        <div class="estudante-cabecalho">
+          <h2 class="box-titulo">Estudantes</h2>
+          <button type="button" id="btnAddEstudante" class="btn btn-add-estudante">+ Estudante</button>
+        </div>
+
+        <div id="listaEstudantes" class="lista-estudantes"></div>
+        <button type="button" id="btnGerar" class="btn btn-primario btn-bloco">Gerar Relatório</button>
+      </section>
+
+      <section class="card">
+        <label for="resultadoRelatorio" class="campo-label">Relatório Formatado</label>
+        <textarea id="resultadoRelatorio" class="campo-textarea resultado-box" rows="8"></textarea>
+
+        <button type="button" id="btnLimpar" class="btn btn-limpar">Limpar</button>
+
+        <div class="acoes-grupo">
+          <div class="linha-acao">
+            <span class="rotulo-acao">Baixar:</span>
+            <button type="button" id="btnNuvem" class="btn btn-azul">Nuvem</button>
+            <button type="button" id="btnDispositivo" class="btn btn-azul-claro">Dispositivo</button>
+          </div>
+
+          <div class="linha-acao">
+            <span class="rotulo-acao">Enviar:</span>
+            <button type="button" id="btnWhatsapp" class="btn btn-verde">
+              <svg class="icone-wpp" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.08.12.08.7-.16 1.38z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+            <button type="button" id="btnEmail" class="btn btn-azul">E-mail</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
