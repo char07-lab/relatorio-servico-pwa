@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1976d2">
+  <title>Relatório de Serviço — by AmplyWare</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Relatório de Serviço</h1>
+      <span class="brand-tag">by AmplyWare</span>
+    </header>
+
+    <main class="app-main">
+      <section class="card">
+        <label for="dataRelatorio" class="campo-label">Data</label>
+        <input type="date" id="dataRelatorio" class="campo-input">
+
+        <div class="status-grupo">
+          <span class="campo-label">Modalidade (escolha apenas uma)</span>
+          <div class="opcoes-status">
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusRelatou" value="Relatou">
+              <span>Relatou</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusPioneiroAuxiliar" value="Pioneiro Auxiliar">
+              <span>Pioneiro Auxiliar</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="statusServico" id="statusRegular" value="Regular">
+              <span>Regular</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="linha-numeros">
+          <div class="campo-decimal">
+            <label for="horasServico" class="campo-label">Horas</label>
+            <input type="number" id="horasServico" class="campo-input input-decimal" min="0" max="99.99" step="0.01">
+          </div>
+          <div class="campo-decimal">
+            <label for="estudosServico" class="campo-label">Estudos</label>
+            <input type="number" id="estudosServico" class="campo-input input-decimal" min="0" max="99.99" step="0.01">
+          </div>
+        </div>
+
+        <label for="observacoes" class="campo-label">Observações</label>
+        <textarea id="observacoes" class="campo-textarea" rows="2"></textarea>
+      </section>
+
+      <section class="card estudante-box">
+        <div class="estudante-cabecalho">
+          <h2 class="box-titulo">Estudantes</h2>
+          <button type="button" id="btnAddEstudante" class="btn btn-add-estudante">+ Estudante</button>
+        </div>
+
+        <div id="listaEstudantes" class="lista-estudantes"></div>
+        <button type="button" id="btnGerar" class="btn btn-primario btn-bloco">Gerar Relatório</button>
+      </section>
+
+      <section class="card">
+        <label for="resultadoRelatorio" class="campo-label">Relatório Formatado</label>
+        <textarea id="resultadoRelatorio" class="campo-textarea resultado-box" rows="8"></textarea>
+
+        <button type="button" id="btnLimpar" class="btn btn-limpar">Limpar</button>
+
+        <div class="acoes-grupo">
+          <div class="linha-acao">
+            <span class="rotulo-acao">Baixar:</span>
+            <button type="button" id="btnNuvem" class="btn btn-azul">Nuvem</button>
+            <button type="button" id="btnDispositivo" class="btn btn-azul-claro">Dispositivo</button>
+          </div>
+
+          <div class="linha-acao">
+            <span class="rotulo-acao">Enviar:</span>
+            <button type="button" id="btnWhatsapp" class="btn btn-verde">WhatsApp</button>
+            <button type="button" id="btnEmail" class="btn btn-azul">E-mail</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
